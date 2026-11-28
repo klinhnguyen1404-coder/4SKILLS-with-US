@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2 English Passport – Tự luyện Nghe, Nói, Đọc, Viết</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--ink:#14213d;--sky:#e8eff7;--card:#fff;--line:#d3dce8;--blue:#2457c5;--stamp:#c8312b;--ok:#16794a;--okbg:#e4f4ec;--no:#a52a24;--nobg:#fbe9e7;--mark:#ffe58a}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eefc;--sky:#0f1729;--card:#18223a;--line:#2c3a5a;--blue:#7ea4ff;--stamp:#ff7a70;--ok:#7be0ac;--okbg:#14352a;--no:#ff9c94;--nobg:#3b1b19;--mark:#6b5a10}}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--sky);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.btn{background:var(--blue);color:#fff;font-weight:600;padding:.65rem 1.25rem;border-radius:10px}
+.btn:hover{filter:brightness(1.1)}.btn.alt{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.tab{padding:.55rem .9rem;border-radius:10px;font-weight:600;border:1.5px solid transparent;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--sky)}
+.tab:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt{display:flex;gap:.6rem;align-items:center;padding:.55rem .75rem;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.fb{margin-top:.6rem;padding:.65rem .8rem;border-radius:10px;font-size:.9rem}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--nobg);color:var(--no)}
+mark.ev{background:var(--mark);color:inherit;padding:1px 3px;border-radius:4px}
+.stamp{border:2.5px solid var(--stamp);color:var(--stamp);border-radius:10px;padding:.15rem .6rem;font-weight:800;transform:rotate(-6deg);display:inline-block}
+.stamp.off{opacity:.25;filter:grayscale(1)}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="min-h-screen">
+<header style="background:var(--ink);color:var(--sky)">
+  <div class="max-w-5xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-extrabold">A2 English Passport</h1>
+      <p class="text-sm opacity-80">Luyện 4 kỹ năng theo chuẩn A2 (KET). Hoàn thành mỗi kỹ năng để đóng dấu.</p>
+    </div>
+    <div id="stamps" class="flex gap-3 flex-wrap" aria-label="Dấu hoàn thành"></div>
+  </div>
+</header>
+
+<nav class="max-w-5xl mx-auto px-4 mt-5 flex gap-2 flex-wrap" role="tablist" aria-label="Kỹ năng">
+  <button class="tab" role="tab" data-tab="listening">Nghe</button>
+  <button class="tab" role="tab" data-tab="reading">Đọc</button>
+  <button class="tab" role="tab" data-tab="writing">Viết</button>
+  <button class="tab" role="tab" data-tab="speaking">Nói</button>
+</nav>
+
+<main class="max-w-5xl mx-auto px-4 py-5">
+
+<!-- LISTENING -->
+<section id="listening" class="card p-5 space-y-5">
+  <h2 class="text-xl font-extrabold">Nghe hiểu: Daily Routine</h2>
+  <div class="flex flex-wrap items-center gap-3 p-3 rounded-lg" style="background:var(--sky)">
+    <button class="btn" id="play-normal">▶ Nghe bài (tốc độ thường)</button>
+    <button class="btn alt" id="play-slow">Nghe chậm</button>
+    <button class="btn alt" id="stop-audio">Dừng</button>
+    <p class="text-sm w-full opacity-80">Bài nghe được đọc bằng giọng tiếng Anh của trình duyệt (Chrome, Edge, Safari). Nghe 2 lần rồi mới làm bài.</p>
+  </div>
+  <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="show-script"> Hiện bài nghe (transcript) sau khi nộp</label>
+  <div id="listening-qs" class="space-y-4"></div>
+  <div id="listening-script" class="hidden p-3 rounded-lg text-sm" style="background:var(--sky)"></div>
+  <div class="flex items-center gap-4"><button class="btn" data-grade="listening">Nộp bài và xem giải thích</button><span id="score-listening" class="font-semibold"></span></div>
+</section>
+
+<!-- READING -->
+<section id="reading" class="hidden">
+  <div class="grid lg:grid-cols-2 gap-5">
+    <div class="card p-5 h-fit">
+      <h2 class="text-xl font-extrabold mb-3">Đọc hiểu: Alex's Life</h2>
+      <div id="passage" class="space-y-3 leading-relaxed"></div>
+    </div>
+    <div class="card p-5 space-y-4">
+      <div id="reading-qs" class="space-y-4"></div>
+      <div class="flex items-center gap-4"><button class="btn" data-grade="reading">Chấm bài và tô dẫn chứng</button><span id="score-reading" class="font-semibold"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section id="writing" class="hidden card p-5 space-y-4">
+  <h2 class="text-xl font-extrabold">Viết email ngắn</h2>
+  <div class="p-3 rounded-lg" style="background:var(--sky)">
+    <p class="font-semibold mb-1">Đề bài</p>
+    <p>Write an email to your English friend Pat (25–35 words). Tell Pat about your favourite hobby and invite him/her to join you this weekend.</p>
+  </div>
+  <textarea id="writing-input" rows="6" class="w-full p-3 rounded-lg text-base" style="background:var(--card);border:1px solid var(--line);color:var(--ink)" placeholder="Hi Pat, ..."></textarea>
+  <div class="flex justify-between text-sm opacity-80"><span>Mục tiêu: 25–35 từ</span><span id="word-count">0 từ</span></div>
+  <div class="flex flex-wrap gap-3"><button class="btn" id="check-writing">Kiểm tra bài viết</button><button class="btn alt" id="sample-writing">Xem bài mẫu</button></div>
+  <div id="writing-feedback" class="hidden"></div>
+</section>
+
+<!-- SPEAKING -->
+<section id="speaking" class="hidden card p-5 space-y-4">
+  <h2 class="text-xl font-extrabold">Luyện nói</h2>
+  <div class="p-4 rounded-lg" style="background:var(--sky)">
+    <p class="text-sm opacity-80">Câu hỏi <span id="sp-num">1</span>/3</p>
+    <p id="sp-q" class="text-xl font-semibold mt-1"></p>
+    <div class="mt-3 flex flex-wrap gap-3">
+      <button class="btn alt" id="sp-listen">Nghe câu hỏi</button>
+      <button class="btn alt" id="sp-next">Câu tiếp theo</button>
+    </div>
+  </div>
+  <div class="flex flex-col items-center gap-3 p-6 rounded-xl" style="border:2px dashed var(--line)">
+    <button id="rec" class="btn" style="padding:.9rem 1.8rem">🎤 Bấm để nói</button>
+    <p id="rec-status" class="text-sm opacity-80" role="status">Trả lời bằng tiếng Anh, 1–2 câu.</p>
+  </div>
+  <div id="sp-result" class="hidden space-y-3">
+    <div class="p-3 rounded-lg" style="background:var(--sky)"><p class="text-sm font-semibold">Bạn đã nói</p><p id="stt" class="italic"></p></div>
+    <div id="sp-eval"></div>
+    <p class="text-sm"><strong>Câu mẫu:</strong> <span id="sp-model"></span> <button class="underline" style="color:var(--blue)" id="sp-model-play">Nghe</button></p>
+  </div>
+</section>
+
+</main>
+<footer class="max-w-5xl mx-auto px-4 pb-8 text-sm opacity-70">Tiến độ được lưu trong trình duyệt của bạn. Chỉnh nội dung bài tập ở phần <code>DATA</code> trong file index.html.</footer>
+
+<script>
+/* ============ DATA: sửa nội dung bài tập tại đây ============ */
+const DATA={
+ listening:{
+  script:"My name is Sarah. I am a student. On weekdays I usually get up at seven o'clock and have breakfast with my brother. We have toast and orange juice. I go to school by bus and my first lesson starts at half past eight. After school I play tennis with my friends on Tuesdays and Thursdays. In the evening I do my homework and watch TV. I go to bed at ten o'clock.",
+  qs:[
+   {q:"What time does Sarah usually get up on weekdays?",o:["6:00","7:00","7:30"],a:1,why:'Bài nghe: "I usually get up at seven o\'clock."'},
+   {q:"How does Sarah go to school?",o:["By bus","By bike","On foot"],a:0,why:'Bài nghe: "I go to school by bus."'},
+   {q:"When does Sarah play tennis?",o:["Mondays and Fridays","Tuesdays and Thursdays","At the weekend"],a:1,why:'Bài nghe: "on Tuesdays and Thursdays."'},
+   {q:"What does Sarah do in the evening?",o:["Reads a book","Goes shopping","Does homework and watches TV"],a:2,why:'Bài nghe: "I do my homework and watch TV."'}
+  ]},
+ reading:{
+  passage:[
+   ["My name is Alex and I live in a small town in Scotland. ",["I work as a librarian at the city library from Monday to Friday.",0]," I really love my job because I enjoy reading books and helping people."],
+   [["In my free time, I usually go cycling in the countryside or cook Italian food for my family.",1]," ",["Next weekend, I am going to visit my grandparents in Edinburgh by train.",2]]
+  ],
+  qs:[
+   {q:"What is Alex's job?",o:["Teacher","Librarian","Chef"],a:1,why:'"I work as a librarian..."'},
+   {q:"What does Alex like doing in his free time?",o:["Going cycling and cooking","Visiting museums","Reading history books"],a:0,why:'"I usually go cycling... or cook Italian food..."'},
+   {q:"How will Alex travel to Edinburgh?",o:["By car","By bus","By train"],a:2,why:'"...visit my grandparents in Edinburgh by train."'}
+  ]},
+ writing:{
+  sample:"Hi Pat, my favourite hobby is playing badminton. I play it with my friends in the park every Saturday morning. Would you like to join us this weekend? It will be a lot of fun. Write soon! Linh"
+ },
+ speaking:[
+  {q:"What do you usually do in the evening?",k:["evening","watch","read","play","homework","dinner","eat"],m:"In the evening, I usually have dinner with my family and then I do my homework."},
+  {q:"What is your favourite food?",k:["food","like","love","favourite","rice","noodles","pizza","eat"],m:"My favourite food is noodle soup because it is hot and delicious."},
+  {q:"What do you do at the weekend?",k:["weekend","saturday","sunday","friends","family","go","play"],m:"At the weekend, I usually play football with my friends and visit my grandparents."}
+ ]
+};
+/* ============ Tiện ích ============ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const L=['A','B','C','D'];
+const store={get(){try{return JSON.parse(localStorage.getItem('a2p'))||{}}catch(e){return{}}},set(k,v){try{const d=this.get();d[k]=v;localStorage.setItem('a2p',JSON.stringify(d))}catch(e){}}};
+const SK={listening:'Nghe',reading:'Đọc',writing:'Viết',speaking:'Nói'};
+function renderStamps(){const d=store.get();$('#stamps').innerHTML=Object.keys(SK).map(k=>`<span class="stamp ${d[k]?'':'off'}">${SK[k]}${d[k]?' ✓':''}</span>`).join('')}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function mcq(id,qs){return qs.map((x,i)=>`<fieldset class="p-3 rounded-lg" style="border:1px solid var(--line)"><legend class="font-semibold px-1">${i+1}. ${x.q}</legend><div class="space-y-2 mt-1">${x.o.map((t,j)=>`<label class="opt"><input type="radio" name="${id}${i}" value="${j}"><span>${L[j]}) ${t}</span></label>`).join('')}</div><div id="fb-${id}${i}" class="fb hidden"></div></fieldset>`).join('')}
+function grade(id,qs){let n=0;qs.forEach((x,i)=>{const c=document.querySelector(`input[name="${id}${i}"]:checked`),f=$(`#fb-${id}${i}`);const ok=c&&+c.value===x.a;if(ok)n++;f.className='fb '+(ok?'ok':'no');f.innerHTML=(ok?'<strong>Chính xác!</strong> ':`<strong>${c?'Chưa đúng.':'Bạn chưa chọn.'}</strong> Đáp án: ${L[x.a]}) ${x.o[x.a]}. `)+`<br>${x.why}`});
+ $('#score-'+id).textContent=`Điểm: ${n}/${qs.length}`;if(n>=Math.ceil(qs.length*.7)){store.set(id,1);renderStamps()}return n}
+/* ============ Tabs ============ */
+function show(t){Object.keys(SK).forEach(k=>{$('#'+k).classList.toggle('hidden',k!==t)});$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));location.hash=t}
+$$('.tab').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+/* ============ Listening (Text-to-Speech) ============ */
+$('#listening-qs').innerHTML=mcq('listening',DATA.listening.qs);
+function speak(text,rate=.9){if(!('speechSynthesis' in window)){alert('Trình duyệt không hỗ trợ đọc văn bản. Hãy dùng Chrome, Edge hoặc Safari.');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate;speechSynthesis.speak(u)}
+$('#play-normal').onclick=()=>speak(DATA.listening.script,.9);
+$('#play-slow').onclick=()=>speak(DATA.listening.script,.65);
+$('#stop-audio').onclick=()=>speechSynthesis.cancel();
+$('#listening-script').textContent=DATA.listening.script;
+document.querySelector('[data-grade=listening]').onclick=()=>{grade('listening',DATA.listening.qs);$('#listening-script').classList.toggle('hidden',!$('#show-script').checked)};
+/* ============ Reading ============ */
+$('#passage').innerHTML=DATA.reading.passage.map(p=>'<p>'+p.map(s=>typeof s==='string'?s:`<span id="ev${s[1]}">${s[0]}</span>`).join('')+'</p>').join('');
+$('#reading-qs').innerHTML=mcq('reading',DATA.reading.qs);
+document.querySelector('[data-grade=reading]').onclick=()=>{grade('reading',DATA.reading.qs);DATA.reading.qs.forEach((_,i)=>{const e=$('#ev'+i);if(e){const m=document.createElement('mark');m.className='ev';m.innerHTML=e.innerHTML;e.replaceChildren(m)}})};
+/* ============ Writing ============ */
+const wi=$('#writing-input');const wc=t=>t.trim().split(/\s+/).filter(Boolean).length;
+wi.oninput=()=>$('#word-count').textContent=wc(wi.value)+' từ';
+$('#check-writing').onclick=()=>{
+ const t=wi.value,n=wc(t),low=t.toLowerCase();
+ const checks=[
+  [n>=25&&n<=35,`Độ dài ${n} từ (cần 25–35)`],
+  [/\b(hi|hello|dear)\b/.test(low),'Có lời chào (Hi Pat / Dear Pat)'],
+  [/\b(hobby|like|love|enjoy|play|playing|reading|swimming|cooking|favourite|favorite)\b/.test(low),'Nói về sở thích'],
+  [/(would you like|do you want|can you join|join us|join me|come with)/.test(low),'Có lời mời Pat tham gia'],
+  [/\b(weekend|saturday|sunday)\b/.test(low),'Nhắc đến cuối tuần'],
+  [/^[A-Z]/.test(t.trim())&&/[.!?]\s*$|[.!?]\s+\S+\s*$/.test(t.trim()),'Viết hoa đầu câu và có dấu câu']
+ ];
+ const ok=checks.filter(c=>c[0]).length,f=$('#writing-feedback');f.classList.remove('hidden');
+ f.innerHTML=`<div class="card p-4"><p class="font-bold mb-2">Đạt ${ok}/${checks.length} tiêu chí</p><ul class="space-y-1 text-sm">${checks.map(c=>`<li>${c[0]?'✅':'⬜'} ${c[1]}</li>`).join('')}</ul><p class="text-xs opacity-70 mt-3">Đây là kiểm tra tự động theo quy tắc, chưa thay thế giáo viên chấm ngữ pháp.</p></div>`;
+ if(ok>=5){store.set('writing',1);renderStamps()}};
+$('#sample-writing').onclick=()=>{const f=$('#writing-feedback');f.classList.remove('hidden');f.innerHTML=`<div class="card p-4"><p class="font-bold mb-1">Bài mẫu (${wc(DATA.writing.sample)} từ)</p><p>${esc(DATA.writing.sample)}</p></div>`};
+/* ============ Speaking (Speech Recognition) ============ */
+let si=0,rec=null,on=false;
+function loadSp(){const s=DATA.speaking[si];$('#sp-num').textContent=si+1;$('#sp-q').textContent=s.q;$('#sp-model').textContent=s.m;$('#sp-result').classList.add('hidden')}
+$('#sp-listen').onclick=()=>speak(DATA.speaking[si].q,.85);
+$('#sp-model-play').onclick=()=>speak(DATA.speaking[si].m,.85);
+$('#sp-next').onclick=()=>{si=(si+1)%DATA.speaking.length;loadSp()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){rec=new SR();rec.lang='en-US';rec.onresult=e=>{const t=e.results[0][0].transcript;$('#stt').textContent='"'+t+'"';evalSp(t)};
+ rec.onend=()=>{on=false;$('#rec').textContent='🎤 Bấm để nói';$('#rec-status').textContent='Bấm lại để thử lần nữa.'};
+ rec.onerror=e=>{$('#rec-status').textContent='Lỗi micro: '+e.error+'. Hãy cho phép quyền micro cho trang này.'}}
+$('#rec').onclick=()=>{if(!rec){alert('Trình duyệt không hỗ trợ nhận diện giọng nói. Hãy dùng Chrome hoặc Edge.');return}
+ if(on){rec.stop();return}on=true;rec.start();$('#rec').textContent='⏹ Đang nghe... bấm để dừng';$('#rec-status').textContent='Hãy nói bằng tiếng Anh.'};
+function evalSp(t){const s=DATA.speaking[si],low=t.toLowerCase(),hit=s.k.filter(k=>low.includes(k)),n=wc(t);
+ const good=hit.length>0&&n>=5;$('#sp-result').classList.remove('hidden');
+ $('#sp-eval').innerHTML=`<div class="fb ${good?'ok':'no'}"><strong>${good?'Tốt lắm!':'Thử lại nhé.'}</strong> Bạn nói ${n} từ${hit.length?', dùng từ khóa phù hợp: '+hit.join(', '):', chưa thấy từ khóa liên quan câu hỏi'}. ${n<5?'Hãy nói một câu đầy đủ (ít nhất 5 từ).':''}</div>`;
+ if(good){store.set('speaking',1);renderStamps()}}
+/* ============ Init ============ */
+loadSp();renderStamps();
+show(Object.keys(SK).includes(location.hash.slice(1))?location.hash.slice(1):'listening');
+</script>
+</body>
+</html>
